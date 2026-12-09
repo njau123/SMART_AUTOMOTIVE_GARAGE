@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'services/web_notification_service.dart';
 import 'core/services/web_cache_buster.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -18,6 +19,7 @@ import 'features/splash/screens/splash_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  WebNotificationService.initialize();
 
   // CACHE BUSTER — futa service worker ya zamani
   await WebCacheBuster.checkAndClear();
